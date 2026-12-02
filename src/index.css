@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #022448;
+  --color-primary-container: #1e3a5f;
+  --color-on-primary: #ffffff;
+  --color-secondary: #505f7b;
+  --color-secondary-container: #ceddfe;
+  --color-surface: #f8f9ff;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #eff4ff;
+  --color-surface-container: #e6eeff;
+  --color-surface-container-low: #eff4ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #dee9fc;
+  --color-on-surface: #121c2a;
+  --color-on-surface-variant: #43474e;
+  --color-outline: #74777f;
+  --color-outline-variant: #c4c6cf;
+  --color-primary-fixed-dim: #adc8f5;
+  --color-primary-fixed: #d5e3ff;
+  --color-tertiary-container: #343a40;
+  --color-error: #ba1a1a;
+}
+
+:root { font-family: "Inter", sans-serif; color: #121c2a; background: #f8f9ff; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+#home,
+#fitur,
+#cara-kerja,
+#faq {
+  scroll-margin-top: 64px;
+}
+button, input, select { font: inherit; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #c4c6cf; border-radius: 999px; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+}

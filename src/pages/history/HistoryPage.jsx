@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ClipboardCheck, ArrowRight } from "lucide-react";
+import { ClipboardCheck, ArrowRight, Printer } from "lucide-react";
 import {
   analyze,
   riskLevel,
@@ -8,6 +8,7 @@ import {
 import {
   getAssessmentHistory,
   getAssessmentDetail,
+  printAssessmentPdf,
 } from "../../features/assessment/assessmentApiService";
 import { getUrlCheckHistory } from "../../services/urlCheckService";
 
@@ -18,6 +19,8 @@ export default function HistoryPage() {
   const [links, setLinks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [pdfError, setPdfError] = useState("");
+  const [printingId, setPrintingId] = useState(null);
   useEffect(() => {
     let active = true;
     Promise.all([getAssessmentHistory(), getUrlCheckHistory()])
@@ -79,6 +82,17 @@ export default function HistoryPage() {
       : riskLevel(score) === "mid"
         ? "#D9922B"
         : "#C94A4A";
+  const printPdf = async (id) => {
+    setPrintingId(id);
+    setPdfError("");
+    try {
+      await printAssessmentPdf(id);
+    } catch (error) {
+      setPdfError(error.message);
+    } finally {
+      setPrintingId(null);
+    }
+  };
   if (loading)
     return (
       <div className="py-12 text-center text-secondary">Loading history...</div>
@@ -111,6 +125,7 @@ export default function HistoryPage() {
       </header>
       {assessments.length > 0 ? (
         <>
+          {pdfError && <p role="alert" className="mb-4 text-sm text-error">{pdfError}</p>}
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             {[
               [
@@ -156,7 +171,7 @@ export default function HistoryPage() {
             </select>
           </div>
           <div className="bg-white rounded-xl shadow-sm overflow-x-auto mb-10">
-            <table className="w-full text-left min-w-[720px]">
+            <table className="w-full text-left min-w-[850px]">
               <thead className="bg-surface-container-low text-xs text-secondary">
                 <tr>
                   <th className="p-4">Date</th>
@@ -194,6 +209,15 @@ export default function HistoryPage() {
                       >
                         View Details <ArrowRight size={14} />
                       </Link>
+                      <button
+                        type="button"
+                        disabled={printingId === raw.id}
+                        onClick={() => printPdf(raw.id)}
+                        className="ml-4 inline-flex items-center gap-1 text-primary font-semibold disabled:opacity-50"
+                      >
+                        <Printer size={14} />
+                        {printingId === raw.id ? "Preparing..." : "Print PDF"}
+                      </button>
                     </td>
                   </tr>
                 ))}

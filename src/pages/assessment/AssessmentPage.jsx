@@ -63,7 +63,8 @@ export default function AssessmentPage() {
       setSubmitError('')
       try {
         const result = await createAssessment(draft.a, questions)
-        navigate(`/assessment/result?id=${encodeURIComponent(result.id)}`)
+        const emailStatus = result.emailSent ? 'sent' : 'failed'
+        navigate(`/assessment/result?id=${encodeURIComponent(result.id)}&email=${emailStatus}`)
       } catch (error) {
         setSubmitError(error.message)
       } finally {

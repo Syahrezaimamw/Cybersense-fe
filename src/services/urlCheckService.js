@@ -1,7 +1,7 @@
 import { api } from './api'
 
-export async function createUrlCheck(url, normalizedUrl) {
-  const response = await api.post('/url-checks', { url, normalizedUrl })
+export async function createUrlCheck(url) {
+  const response = await api.post('/url-checks', { url })
   return response.data.data
 }
 

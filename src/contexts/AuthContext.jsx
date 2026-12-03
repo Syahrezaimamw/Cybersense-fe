@@ -24,9 +24,7 @@ export function AuthProvider({ children }) {
     return currentUser
   }
   const signup = async (data) => {
-    const currentUser = await signupUser(data)
-    setUser(currentUser)
-    return currentUser
+    return signupUser(data)
   }
   const logout = () => { logoutUser(); setUser(null) }
   const refresh = async () => setUser(await getCurrentUser())

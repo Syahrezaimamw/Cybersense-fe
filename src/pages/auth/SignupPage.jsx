@@ -170,6 +170,11 @@ export default function SignupPage() {
       return
     }
 
+    if (!form.email.trim().toLowerCase().endsWith('@gmail.com')) {
+      setError('Please use a Gmail address ending in @gmail.com.')
+      return
+    }
+
     if (form.pw.length < 8) {
       setError('Password must contain at least 8 characters.')
       return
@@ -187,7 +192,9 @@ export default function SignupPage() {
 
     try {
       await signup(form)
-      navigate('/dashboard')
+      navigate('/verify-email', {
+        state: { email: form.email.trim().toLowerCase() }
+      })
     } catch (apiError) {
       setError(apiError.message)
     }
@@ -261,7 +268,7 @@ export default function SignupPage() {
               type="email"
               value={form.email}
               onChange={handleChange}
-              placeholder="alex@example.com"
+              placeholder="alex@gmail.com"
               required
               className="w-full h-12 px-4 rounded-xl border
               border-slate-200 bg-white text-primary
@@ -449,16 +456,14 @@ export default function SignupPage() {
                 proses masuk ke aplikasi.
               </li>
               <li>
-                <strong className="text-primary">Penyimpanan:</strong> pada
-                versi ini, data akun disimpan di penyimpanan lokal browser pada
-                perangkat yang kamu gunakan, bukan dikirim oleh proses
-                pendaftaran ke server.
+                <strong className="text-primary">Penyimpanan:</strong> data
+                akun dikirim ke server CyberSense untuk membuat akun. Kata
+                sandi disimpan dalam bentuk hash, bukan sebagai teks biasa.
               </li>
               <li>
-                <strong className="text-primary">Kontrol data:</strong> data
-                lokal dapat dihapus melalui pengaturan penyimpanan browser.
-                Menghapusnya dapat membuat akun di perangkat ini tidak bisa
-                digunakan lagi.
+                <strong className="text-primary">Verifikasi email:</strong>{' '}
+                kode OTP dikirim ke alamat Gmail yang kamu daftarkan untuk
+                memastikan akses ke alamat tersebut.
               </li>
               <li>
                 <strong className="text-primary">Saran keamanan:</strong>{' '}

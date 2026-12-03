@@ -26,7 +26,7 @@ export default function HistoryPage() {
             id: item.id,
             ts: new Date(item.checked_at || item.created_at).getTime(),
             url: item.normalized_url || item.url,
-            result: item.risk_level || item.status
+            result: item.status === 'FAILED' ? 'FAILED' : item.risk_level || item.status
           })))
         }
       })
@@ -64,7 +64,7 @@ export default function HistoryPage() {
           <div className="flex justify-between items-center p-4 text-sm text-secondary"><span>{filtered.length} assessments</span><div className="flex gap-2"><button disabled={current<=1} onClick={()=>setPage(current-1)} className="px-3 py-1.5 rounded bg-surface-container disabled:opacity-40">Previous</button><span className="px-3 py-1.5 rounded bg-primary text-white">{current}</span><button disabled={current>=pages} onClick={()=>setPage(current+1)} className="px-3 py-1.5 rounded bg-surface-container disabled:opacity-40">Next</button></div></div>
         </div>
       </> : <div className="mb-10 bg-white p-10 rounded-xl text-center"><ClipboardCheck className="mx-auto text-primary"/><h2 className="mt-3 font-semibold text-primary">No assessments yet</h2><Link to="/assessment?new=1" className="inline-block mt-5 px-5 py-2.5 rounded-lg bg-primary text-white">Start Assessment</Link></div>}
-      <section><h2 className="text-lg font-semibold text-primary mb-4">Recent Link Checks</h2><div className="bg-white rounded-xl shadow-sm overflow-hidden">{links.length ? links.map((link) => <div key={link.id} className="p-4 border-b border-surface-container flex flex-wrap justify-between gap-3"><div><div className="font-medium text-primary break-all">{link.url}</div><div className="text-xs text-secondary">{date(link.ts)}</div></div><span className="text-sm font-semibold" style={{color: link.result==='Safe' ? '#2F8F5B' : link.result==='Suspicious' ? '#D9922B' : '#C94A4A'}}>{link.result}</span></div>) : <p className="p-8 text-center text-secondary">No links checked yet.</p>}</div></section>
+      <section><h2 className="text-lg font-semibold text-primary mb-4">Recent Link Checks</h2><div className="bg-white rounded-xl shadow-sm overflow-hidden">{links.length ? links.map((link) => { const color = link.result === 'MALICIOUS' || link.result === 'FAILED' ? '#C94A4A' : link.result === 'SUSPICIOUS' ? '#D9922B' : '#505F7B'; return <Link key={link.id} to={`/url-check/${link.id}`} className="p-4 border-b border-surface-container flex flex-wrap items-center justify-between gap-3 hover:bg-surface-low"><div><div className="font-medium text-primary break-all">{link.url}</div><div className="text-xs text-secondary">{date(link.ts)}</div></div><span className="text-sm font-semibold" style={{color}}>{link.result}</span></Link> }) : <p className="p-8 text-center text-secondary">No links checked yet.</p>}</div></section>
     </div>
   )
 }

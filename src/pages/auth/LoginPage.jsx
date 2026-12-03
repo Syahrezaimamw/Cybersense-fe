@@ -12,6 +12,7 @@ export default function LoginPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
+  const emailVerified = location.state?.emailVerified
   const submit = async (event) => {
     event.preventDefault()
     setError('')
@@ -28,6 +29,11 @@ export default function LoginPage() {
         <div className="w-12 h-12 rounded-xl bg-primary-container text-white flex items-center justify-center mb-5"><ShieldCheck /></div>
         <h1 className="text-2xl font-bold text-primary">Welcome back</h1>
         <p className="text-sm text-secondary mt-1">Sign in to continue to CyberSense.</p>
+        {emailVerified && (
+          <p role="status" className="mt-4 rounded-lg border border-emerald-100 bg-emerald-50 p-3 text-sm text-emerald-700">
+            Email verified successfully. You can now log in.
+          </p>
+        )}
         <form className="mt-7 space-y-5" onSubmit={submit}>
           <label className="block text-sm font-medium text-primary">Email address<input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required placeholder="you@example.com" className="mt-2 w-full h-11 px-3 rounded-lg border border-outline-variant bg-surface-lowest focus:ring-2 focus:ring-primary"/></label>
           <label className="block text-sm font-medium text-primary">Password<div className="mt-2 relative"><input value={password} onChange={(e) => setPassword(e.target.value)} type={show ? 'text' : 'password'} required placeholder="Enter your password" className="w-full h-11 pl-3 pr-10 rounded-lg border border-outline-variant bg-surface-lowest focus:ring-2 focus:ring-primary"/><button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-3 text-secondary">{show ? <EyeOff size={18}/> : <Eye size={18}/>}</button></div></label>

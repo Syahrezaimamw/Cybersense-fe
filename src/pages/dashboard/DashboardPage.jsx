@@ -13,6 +13,7 @@ export default function DashboardPage() {
   const latest = assessments[0]
   const analysis = latest ? analyze(latest) : null
   const [linkResult, setLinkResult] = useState(null)
+  const [isChecking, setIsChecking] = useState(false)
   useEffect(() => {
     let active = true
     Promise.all([getAssessmentHistory(), getUrlCheckHistory()])
@@ -40,12 +41,18 @@ export default function DashboardPage() {
       setError('Please paste a link first.')
       return
     }
+    setIsChecking(true)
     try {
       const saved = await createUrlCheck(url.trim())
       setLinkResult(saved)
+      if (saved.status === 'FAILED') {
+        setError(saved.results?.[0]?.error_message || 'PhishTank could not complete this check.')
+      }
       setUrl('')
     } catch (apiError) {
       setError(apiError.message)
+    } finally {
+      setIsChecking(false)
     }
   }
   const color = (score) => riskLevel(score) === 'ok' ? '#2F8F5B' : riskLevel(score) === 'mid' ? '#D9922B' : '#C94A4A'
@@ -57,9 +64,9 @@ export default function DashboardPage() {
       
         <div className="bg-white rounded-xl p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-4"><LinkIcon className="text-primary"/><h2 className="font-semibold text-primary">Phishing Link Checker</h2></div>
-          <form onSubmit={check} className="flex gap-2"><div className="relative flex-1"><Search size={17} className="absolute left-3 top-3 text-secondary"/><input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Paste a link to check" className="w-full h-11 pl-9 pr-3 rounded-lg bg-surface-container-low"/></div><button className="px-4 rounded-lg bg-primary text-white">Check</button></form>
+          <form onSubmit={check} className="flex gap-2"><div className="relative flex-1"><Search size={17} className="absolute left-3 top-3 text-secondary"/><input value={url} onChange={(e) => setUrl(e.target.value)} maxLength={2048} aria-label="URL to check" placeholder="Paste a link to check" className="w-full h-11 pl-9 pr-3 rounded-lg bg-surface-container-low"/></div><button disabled={isChecking} className="px-4 rounded-lg bg-primary text-white disabled:cursor-not-allowed disabled:opacity-60">{isChecking ? 'Checking...' : 'Check'}</button></form>
           {error && <p className="text-sm text-error mt-2">{error}</p>}
-          {linkResult && <div className="mt-4 p-4 rounded-lg bg-surface-low"><div className="font-semibold text-primary">Database status: {linkResult.risk_level || linkResult.status}</div><div className="text-sm text-secondary break-all mt-1">{linkResult.normalized_url || linkResult.url}</div></div>}
+          {linkResult && <div className="mt-4 p-4 rounded-lg bg-surface-low"><div className="font-semibold text-primary">PhishTank result: {linkResult.risk_level || linkResult.status}</div><div className="text-sm text-secondary break-all mt-1">{linkResult.normalized_url || linkResult.url}</div>{linkResult.id && <Link to={`/url-check/${linkResult.id}`} className="mt-3 inline-flex text-sm font-semibold text-primary-container hover:underline">View detailed result <ArrowRight size={14} className="ml-1"/></Link>}</div>}
         </div>
       </section>
       {analysis && <section className="mb-10"><h2 className="font-semibold text-primary mb-4">Priority Areas</h2><div className="grid md:grid-cols-3 gap-5">{analysis.weak.slice(0,3).map((category) => <article key={category.key} className="bg-white p-5 rounded-xl shadow-sm"><h3 className="font-semibold text-primary">{category.name}</h3><div className="text-sm text-secondary mt-2">{category.pct}% score</div><div className="h-2 mt-3 rounded-full bg-surface-container"><div className="h-full rounded-full" style={{width:`${category.pct}%`, background:color(category.pct)}}/></div><Link to={`/assessment/result#cat-${category.key}`} className="mt-4 inline-flex items-center gap-1 text-primary text-sm font-semibold">View Recommendations <ArrowRight size={14}/></Link></article>)}</div></section>}

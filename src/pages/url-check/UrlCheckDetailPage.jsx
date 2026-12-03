@@ -10,26 +10,60 @@ function statusStyle(status) {
   if (status === 'MALICIOUS' || status === 'FAILED') {
     return 'border-red-200 bg-red-50 text-red-700'
   }
-  if (status === 'SUSPICIOUS') {
+
+  if (status === 'PENDING_REVIEW') {
     return 'border-amber-200 bg-amber-50 text-amber-800'
   }
+
+  if (status === 'INCONCLUSIVE') {
+    return 'border-slate-200 bg-slate-50 text-slate-700'
+  }
+
+  if (status === 'NOT_LISTED') {
+    return 'border-blue-200 bg-blue-50 text-blue-800'
+  }
+
   return 'border-slate-200 bg-slate-50 text-slate-700'
 }
 
+// function statusDescription(check, result) {
+//   if (check.status === 'FAILED') {
+//     return result?.error_message || 'The PhishTank lookup could not be completed.'
+//   }
+//   if (check.risk_level === 'MALICIOUS') {
+//     return 'PhishTank lists this URL as verified and valid phishing. Do not open it.'
+//   }
+//   if (check.risk_level === 'SUSPICIOUS') {
+//     return 'This URL is listed by PhishTank, but its verification or validity is not conclusive. Use caution.'
+//   }
+//   if (check.risk_level === 'NOT_LISTED') {
+//     return 'This URL was not found in the PhishTank database. This does not guarantee that it is safe.'
+//   }
+//   return 'The provider result is inconclusive. This check does not establish that the URL is safe.'
+// }
 function statusDescription(check, result) {
   if (check.status === 'FAILED') {
-    return result?.error_message || 'The PhishTank lookup could not be completed.'
+    return result?.error_message ||
+      'The PhishTank lookup could not be completed.'
   }
-  if (check.risk_level === 'MALICIOUS') {
-    return 'PhishTank lists this URL as verified and valid phishing. Do not open it.'
+
+  switch (check.risk_level) {
+    case 'MALICIOUS':
+      return 'PhishTank confirms this URL as valid phishing. Do not open it.'
+
+    case 'NOT_LISTED':
+      return 'This URL was not found in the PhishTank database. This does not guarantee that it is safe.'
+
+    case 'PENDING_REVIEW':
+      return 'This URL has been reported to PhishTank but is awaiting verification.'
+
+    case 'INACTIVE':
+    case 'INCONCLUSIVE':
+      return 'PhishTank has a historical report for this URL, but it is not currently confirmed as valid phishing. This result does not guarantee that the URL is safe.'
+
+    default:
+      return 'The provider result is inconclusive. This check does not establish that the URL is safe.'
   }
-  if (check.risk_level === 'SUSPICIOUS') {
-    return 'This URL is listed by PhishTank, but its verification or validity is not conclusive. Use caution.'
-  }
-  if (check.risk_level === 'NOT_LISTED') {
-    return 'This URL was not found in the PhishTank database. This does not guarantee that it is safe.'
-  }
-  return 'The provider result is inconclusive. This check does not establish that the URL is safe.'
 }
 
 function displayFlag(value) {

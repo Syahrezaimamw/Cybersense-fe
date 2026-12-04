@@ -121,7 +121,11 @@ function createTranslationLookup(translations) {
 const questionLookup = createTranslationLookup(questionTranslations)
 const categoryLookup = createTranslationLookup(categoryTranslations)
 
+
 export function translateAssessmentQuestion(text, language) {
+  // Bahasa Indonesia mengikuti teks terbaru dari database.
+  if (language === 'id') return text
+
   return questionLookup.get(normalizeText(text))?.[language] || text
 }
 

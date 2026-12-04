@@ -1,0 +1,141 @@
+export const QUESTION_CATEGORIES = [
+  'Password Management',
+  'Email & Links',
+  'Internet & Public WiFi',
+  'Social Media & Privacy',
+  'Devices & Physical Security',
+  'Awareness & Incident Reporting',
+]
+
+export const SCORING_TYPES = ['Direct Scoring', 'Reverse Scoring']
+
+const SEED_DATE = '28 Nov 2026'
+
+export const initialQuestions = [
+  {
+    id: 'Q01',
+    en: 'I enable multi-factor authentication (MFA) on my important accounts.',
+    category: 'Password Management',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q02',
+    en: 'I use the same password for several different accounts.',
+    category: 'Password Management',
+    scoringType: 'Reverse Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q03',
+    en: 'I use long, unique passwords or passphrases that are difficult to guess.',
+    category: 'Password Management',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q04',
+    en: 'I click links in emails or messages before checking where they lead.',
+    category: 'Email & Links',
+    scoringType: 'Reverse Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q05',
+    en: 'I check the sender’s full email address before opening unexpected links or attachments.',
+    category: 'Email & Links',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q06',
+    en: 'I recognize urgent or threatening messages as possible phishing attempts.',
+    category: 'Email & Links',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q07',
+    en: 'I access sensitive accounts over public Wi-Fi without using a trusted protection method.',
+    category: 'Internet & Public WiFi',
+    scoringType: 'Reverse Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q08',
+    en: 'I check that a website uses HTTPS before entering personal information.',
+    category: 'Internet & Public WiFi',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q09',
+    en: 'I turn off automatic connections to unknown or unfamiliar Wi-Fi networks.',
+    category: 'Internet & Public WiFi',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q10',
+    en: 'I limit who can view my social media posts and personal profile information.',
+    category: 'Social Media & Privacy',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q11',
+    en: 'I share personal information such as my address, phone number, or student ID publicly on social media.',
+    category: 'Social Media & Privacy',
+    scoringType: 'Reverse Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q12',
+    en: 'I share my real-time location publicly on social media.',
+    category: 'Social Media & Privacy',
+    scoringType: 'Reverse Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q13',
+    en: 'I lock my phone and computer with a PIN, password, or biometric protection.',
+    category: 'Devices & Physical Security',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q14',
+    en: 'I install applications from unofficial or untrusted sources.',
+    category: 'Devices & Physical Security',
+    scoringType: 'Reverse Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q15',
+    en: 'I keep my operating system and applications up to date.',
+    category: 'Devices & Physical Security',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q16',
+    en: 'I know the official steps for reporting or recovering an account that has been compromised.',
+    category: 'Awareness & Incident Reporting',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q17',
+    en: 'I report suspicious emails or messages using the platform’s reporting feature.',
+    category: 'Awareness & Incident Reporting',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+  {
+    id: 'Q18',
+    en: 'I can recognize common signs of phishing and social engineering.',
+    category: 'Awareness & Incident Reporting',
+    scoringType: 'Direct Scoring',
+    lastUpdated: SEED_DATE,
+  },
+]

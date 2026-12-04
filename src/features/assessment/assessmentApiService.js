@@ -5,7 +5,7 @@ export async function getAssessmentQuestions() {
   return response.data.data
 }
 
-export async function createAssessment(answers, questions) {
+export async function createAssessment(answers, questions, attemptId) {
   if (answers.length !== questions.length) {
     throw new Error('Assessment answers do not match the database questions.')
   }
@@ -13,7 +13,7 @@ export async function createAssessment(answers, questions) {
     questionId: questions[index].id,
     rawScore
   }))
-  const response = await api.post('/assessments', { answers: payload })
+  const response = await api.post('/assessments', { attemptId, answers: payload })
   return response.data.data
 }
 

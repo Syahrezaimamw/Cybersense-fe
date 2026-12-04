@@ -17,8 +17,15 @@ export default function LoginPage() {
     event.preventDefault()
     setError('')
     try {
-      await login(email, password)
-      navigate(location.state?.from || '/dashboard', { replace: true })
+      const user = await login(email, password)
+      const defaultDestination = user.role === 'admin' ? '/admin/overview' : '/dashboard'
+      const requestedDestination = location.state?.from
+      navigate(
+        requestedDestination && (user.role !== 'admin' || requestedDestination.startsWith('/admin'))
+          ? requestedDestination
+          : defaultDestination,
+        { replace: true }
+      )
     } catch (error) {
       setError(error.message)
     }

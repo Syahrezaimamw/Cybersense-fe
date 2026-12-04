@@ -41,6 +41,7 @@ export default function AssessmentPage() {
   const navigate = useNavigate()
   const [language, setLanguage] = useState('id')
   const [questions, setQuestions] = useState([])
+  const [attemptId, setAttemptId] = useState('')
   const [loadingQuestions, setLoadingQuestions] = useState(true)
   const [loadError, setLoadError] = useState('')
   const [draft, setDraft] = useState({ i: 0, a: [] })
@@ -52,10 +53,11 @@ export default function AssessmentPage() {
     let active = true
     getAssessmentQuestions()
       .then((data) => {
-        if (!data.length) throw new Error('No assessment questions are available.')
+        if (!data.questions?.length) throw new Error('No assessment questions are available.')
         if (active) {
-          setQuestions(data)
-          setDraft({ i: 0, a: data.map(() => null) })
+          setAttemptId(data.attemptId)
+          setQuestions(data.questions)
+          setDraft({ i: 0, a: data.questions.map(() => null) })
         }
       })
       .catch((error) => {
@@ -97,7 +99,7 @@ export default function AssessmentPage() {
       setSubmitting(true)
       setSubmitError('')
       try {
-        const result = await createAssessment(draft.a, questions)
+        const result = await createAssessment(draft.a, questions, attemptId)
         const emailStatus = result.emailSent ? 'sent' : 'failed'
         navigate(`/assessment/result?id=${encodeURIComponent(result.id)}&email=${emailStatus}`)
       } catch (error) {

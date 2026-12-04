@@ -8,6 +8,16 @@ using these features.
 The frontend API defaults to `http://localhost:3000/api`; set `VITE_API_URL` in
 the frontend environment when the API is hosted elsewhere.
 
+Users and administrators share the `/login` form. After authentication, users
+with the `admin` database role are routed to `/admin/overview`; other users
+continue to `/dashboard`. Admin account management, assessment questions,
+recommendations, overview metrics, and audit history are served by protected
+backend endpoints.
+
+All application routes are declared in `src/App.jsx`. Authenticated user and
+admin pages share `src/layouts/DashboardLayout.jsx`; its navigation and profile
+destination are selected from the current user's role.
+
 ## Run locally
 
 ```bash

@@ -102,7 +102,7 @@ export default function DashboardLayout() {
           <NavLink to={profilePath} className="ml-auto flex items-center gap-3">
             <div className="hidden text-right sm:block">
               <div className="text-sm font-semibold text-primary">{displayName}</div>
-              <div className="text-xs text-secondary">{isAdmin ? 'Administrator' : 'Student'}</div>
+              <div className="text-xs text-secondary">{isAdmin ? 'Administrator' : 'Users'}</div>
             </div>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-container font-semibold text-white">{getInitials(displayName)}</span>
           </NavLink>

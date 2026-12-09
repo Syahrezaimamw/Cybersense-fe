@@ -1,7 +1,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, ShieldCheck, X } from 'lucide-react'
+import { Eye, EyeOff, LoaderCircle, ShieldCheck, X } from 'lucide-react'
 import AuthLayout from '../../layouts/AuthLayout'
 import { useAuth } from '../../contexts/AuthContext'
 
@@ -65,10 +65,12 @@ export default function SignupPage() {
   })
 
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [privacyConsent, setPrivacyConsent] = useState(false)
   const [privacyOpen, setPrivacyOpen] = useState(false)
+  const submittingRef = useRef(false)
   const privacyTriggerRef = useRef(null)
   const privacyCloseRef = useRef(null)
 
@@ -163,6 +165,7 @@ export default function SignupPage() {
   // Submit form
   const submit = async (event) => {
     event.preventDefault()
+    if (submittingRef.current) return
     setError('')
 
     if (!privacyConsent) {
@@ -190,6 +193,8 @@ export default function SignupPage() {
       return
     }
 
+    submittingRef.current = true
+    setSubmitting(true)
     try {
       await signup(form)
       navigate('/verify-email', {
@@ -197,6 +202,9 @@ export default function SignupPage() {
       })
     } catch (apiError) {
       setError(apiError.message)
+    } finally {
+      submittingRef.current = false
+      setSubmitting(false)
     }
   }
 
@@ -394,13 +402,21 @@ export default function SignupPage() {
           <div className="pt-2">
             <button
               type="submit"
+              disabled={submitting}
+              aria-busy={submitting}
               className="w-full h-12 rounded-xl bg-primary-container
               hover:bg-primary text-white font-semibold
               transition-colors shadow-sm focus:outline-none
               focus:ring-2 focus:ring-primary-container
-              focus:ring-offset-2"
+              focus:ring-offset-2 disabled:cursor-not-allowed
+              disabled:opacity-70"
             >
-              Create Account
+              {submitting ? (
+                <span role="status" className="inline-flex items-center justify-center gap-2">
+                  <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />
+                  Creating account...
+                </span>
+              ) : 'Create Account'}
             </button>
           </div>
 

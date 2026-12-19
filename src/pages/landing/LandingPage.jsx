@@ -537,7 +537,7 @@ function LandingFooter() {
         {/* Copyright */}
         <div className="mt-4 flex flex-col items-center justify-between gap-4 pt-8 text-center md:flex-row md:text-left">
           <p className="text-xs text-on-tertiary-container">
-            © 2025 CyberSense Platform. All rights reserved.
+            © 2026 CyberSense Platform. All rights reserved.
           </p>
 
           <span className="rounded-full bg-tertiary-container px-3 py-1 text-xs text-on-tertiary-container">
